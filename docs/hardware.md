@@ -1,7 +1,10 @@
 # Hardware
 
-**Status:** Target configuration inspected in Zephyr v4.4.2. Physical board
-revisions, radio variants, antenna setup and operation remain to be verified.
+**Status:** The maintainer identified both Feather M0 LoRa boards as 915 MHz
+variants and [reported reception](validation/0004-lora-bench.md) in one direction.
+Physical revisions and antenna details remain unknown.
+The [point-to-point sample](../samples/lora_p2p/README.md) uses the upstream
+board definition without an overlay.
 
 ## Initial lab target
 
@@ -44,9 +47,11 @@ flowchart LR
     B --> LB[Serial log B]
 ```
 
-Before enabling transmission, identify the actual 433 MHz or 900 MHz hardware
-variant on each board, fit suitable antennas and verify the local operating
-limits for frequency, power and airtime. Record the selected frequency,
+The initial Chile bench setting is 916000000 Hz for the two reported 915 MHz
+boards. The [sample](../samples/lora_p2p/README.md) keeps RF disabled by default.
+Keep it disabled whenever a board variant or site conditions are uncertain.
+Before enabling the radio, check the markings and antenna on each board.
+Verify frequency, power and airtime limits for the site. Record the frequency,
 bandwidth, spreading factor, coding rate, preamble, sync word, CRC, header
 mode and transmit power. Match the link settings on both nodes.
 

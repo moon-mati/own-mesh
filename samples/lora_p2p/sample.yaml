@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+
+sample:
+  name: Own Mesh LoRa point-to-point counter
+  description: Send or receive a four-byte counter over raw LoRa
+common:
+  tags:
+    - lora
+  platform_allow:
+    - adafruit_feather_m0_lora
+  build_only: true
+tests:
+  sample.own_mesh.lora_p2p.tx:
+    extra_args: EXTRA_CONF_FILE=tx.conf
+  sample.own_mesh.lora_p2p.rx:
+    extra_args: EXTRA_CONF_FILE=rx.conf

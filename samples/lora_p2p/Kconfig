@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Own Mesh LoRa point-to-point sample"
+
+choice LORA_P2P_ROLE
+	prompt "Radio role"
+	default LORA_P2P_RX
+
+config LORA_P2P_RX
+	bool "Receiver"
+
+config LORA_P2P_TX
+	bool "Transmitter"
+
+endchoice
+
+config LORA_P2P_FREQUENCY_HZ
+	int "LoRa center frequency in Hz (0 disables radio operation)"
+	range 0 1020000000
+	default 916000000
+	help
+	  Initial setting for the two 915 MHz boards under evaluation in Chile.
+	  Use the same verified center frequency on both ends of the link.
+
+config LORA_P2P_RF_ENABLED
+	bool "Enable radio operation after hardware and RF checks"
+	depends on LORA_P2P_FREQUENCY_HZ != 0
+	default n
+	help
+	  Enable only after confirming the board variants, antennas, operating
+	  frequency, power and airtime constraints for the test site.
+	  A TX image with this option enabled starts sending on boot.
+
+if LORA_P2P_TX
+
+config LORA_P2P_TX_POWER_DBM
+	int "Requested PA_BOOST output in dBm"
+	range 2 17
+	default 2
+
+config LORA_P2P_TX_INTERVAL_MS
+	int "Delay between transmissions in milliseconds"
+	range 1000 3600000
+	default 10000
+
+endif
+
+source "Kconfig.zephyr"

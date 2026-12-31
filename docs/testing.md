@@ -1,7 +1,10 @@
 # Testing strategy
 
-The only recorded run is the [target compile smoke test](validation/0001-hello-world.md).
-All Own Mesh tests below are planned. Each level answers a different question.
+The [upstream smoke test](validation/0001-hello-world.md) and
+[LoRa role builds and RF configuration checks](validation/0003-lora-rf-config.md) have records.
+The [first bench capture](validation/0004-lora-bench.md) includes seven consecutive
+receives. Follow the [sample procedure](../samples/lora_p2p/README.md) to collect
+paired logs in both directions for requirement F1.
 
 | Level | Method | Evidence to collect |
 | --- | --- | --- |
@@ -15,7 +18,16 @@ All Own Mesh tests below are planned. Each level answers a different question.
 | Power | Joulescope JS220 with timed radio events | Current traces, supply voltage, integration windows and energy |
 | CI | Repeat target builds and host tests in a clean workspace | Workflow revision, check results and artifacts |
 
-## Available check
+## Available checks
+
+From the repository root, build both role fragments with RF disabled:
+
+```sh
+west twister -T samples/lora_p2p -p adafruit_feather_m0_lora --build-only
+```
+
+Check the role, center frequency and RF enable flag in each generated `.config`. For full radio
+path builds and the bench procedure, see the [sample guide](../samples/lora_p2p/README.md).
 
 Use the [setup guide](getting_started.md) first. From the workspace root:
 
@@ -59,7 +71,9 @@ Record the seed, event schedule and simulated link model.
 
 ## Reporting
 
-Use the [validation format](validation/README.md). Record commits, build
+Use the [validation format](validation/README.md). Save both complete `OWN_MESH_CONFIG` lines with each benchmark. Check that the
+roles are complementary, `frequency_hz` matches and both logs show `rf_enabled=1`.
+Verify that radio setup succeeded before counting transmissions. Record commits, build
 flags, board revisions, RF parameters, antennas, distance, environment,
 duration and equipment. Separate directions and traffic classes.
 

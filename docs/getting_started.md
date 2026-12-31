@@ -1,8 +1,8 @@
 # Getting started
 
-The current build target is Zephyr's upstream `hello_world`. You can reproduce
-the compile check without connecting a board. The first Own Mesh sample is
-[planned for step 02](roadmap.md).
+Start with the upstream `hello_world` compile check below. Then build the
+[point-to-point sample](../samples/lora_p2p/README.md) for TX and RX in
+separate directories. Both roles default to 916 MHz with RF disabled.
 
 ## Reference environment
 

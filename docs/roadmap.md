@@ -6,8 +6,8 @@ The [validation index](validation/README.md) tracks recorded results.
 | ID | Branch or base | State | Deliverable and acceptance evidence |
 | --- | --- | --- | --- |
 | 00 | `main` | Complete | Manifest-only commit, Zephyr v4.4.2 checkout, `dev` branch and upstream [compile baseline](validation/0001-hello-world.md). |
-| 01 | `docs/project-foundation` | In review preparation | Scope, contribution rules, license, design drafts, decision records, verified links and validation boundaries. |
-| 02 | `feature/lora-p2p` | Planned | Build transmitter and receiver roles using the upstream driver. Require paired two-board logs with counters, RSSI and SNR for RF success. |
+| 01 | `docs/project-foundation` | Complete | Scope, contribution rules, license, design drafts, decision records, verified links and validation boundaries. |
+| 02 | `feature/lora-p2p` | Both roles built, one-way RX reported | [Counter sample](../samples/lora_p2p/README.md) with [TX and RX builds](validation/0003-lora-rf-config.md). [Paired logs in both directions](validation/0004-lora-bench.md) remain pending for F1. |
 | 03 | `feature/packet-codec` | Planned | Settle the v1 layout in an ADR. Test golden bytes, round trips, malformed input and boundaries. |
 | 04 | `ci/build-and-test` | Planned | Automate pinned target builds and host tests. Record actual GitHub Actions results. |
 | 05 | `feature/mesh-runtime` | Planned | Add a bounded runtime, API, fake radio and Zephyr backend. Exercise lifecycle, overflow and direct exchange. |

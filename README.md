@@ -4,11 +4,12 @@ Own Mesh is an independent project to build a lightweight mesh stack for
 low-rate messages and sensor telemetry over raw LoRa. The initial lab setup
 will use two Adafruit Feather M0 LoRa boards running upstream Zephyr.
 
-**Project status — foundation.** The [west manifest](west.yml) pins Zephyr
-to `v4.4.2`. The upstream `hello_world` sample compiled for
-`adafruit_feather_m0_lora`. The [build record](docs/validation/0001-hello-world.md)
-covers compilation only. Own Mesh firmware, on-board execution and radio
-exchange are pending.
+**Project status — point-to-point sample.** The [west manifest](west.yml)
+pins Zephyr to `v4.4.2`. The [LoRa counter sample](samples/lora_p2p/README.md)
+builds for both TX and RX on `adafruit_feather_m0_lora`. Start with its
+RF-disabled configurations. The [build record](docs/validation/0003-lora-rf-config.md)
+lists image sizes. The [first bench capture](docs/validation/0004-lora-bench.md)
+shows seven consecutive receives. Paired logs in both directions are pending.
 
 ## Reproduce the baseline
 
@@ -21,7 +22,7 @@ west build -b adafruit_feather_m0_lora -d build/smoke_test zephyr/samples/hello_
 ```
 
 Look for `build/smoke_test/zephyr/zephyr.elf` and the linker memory report.
-The first planned radio experiment is a two-board point-to-point exchange.
+See the [two-board procedure](samples/lora_p2p/README.md) for the next lab check.
 
 ## Documentation
 
